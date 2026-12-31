@@ -1,0 +1,85 @@
+# helixserver@.service - systemd template unit for HelixServer (the relay).
+#
+# An instance is one running relay with its own settings, logs and state. The name after the "@" is the instance name (%i below),
+# e.g. helixserver@prod. One server needs one instance; to run a second one next to it (e.g. "stg" for testing), give it another
+# env file with a different port and public name. All instances run the same program in /opt/helixserver.
+#
+# Unit:     /etc/systemd/system/helixserver@.service
+# Settings: /etc/helixserver/<instance>.env (see helixserver.env.example)
+# Program:  /opt/helixserver (dist/, package.json, node_modules/). The service user needs read access only
+# User:     create it first, e.g. useradd --system --no-create-home --shell /usr/sbin/nologin helix
+# Start:    systemctl enable --now helixserver@prod   /   Restart: systemctl restart helixserver@prod
+[Unit]
+Description=HelixServer relay (%i)
+After=network.target
+
+[Service]
+Type=simple
+User=helix
+Group=helix
+EnvironmentFile=/etc/helixserver/%i.env
+WorkingDirectory=/opt/helixserver
+ExecStart=/usr/bin/node --max-old-space-size=256 /opt/helixserver/dist/index.js
+Restart=on-failure
+RestartSec=3
+# Grace period for stopping (the program exits by itself within 10 seconds)
+TimeoutStopSec=15
+# Logs: standard output = journald (one JSON object per line). To keep files as well, set HELIX_RELAY_LOG_DIR=/var/log/helixserver/<instance>
+# in the env file. systemd creates that directory here
+LogsDirectory=helixserver/%i
+LogsDirectoryMode=0750
+# Location of the registry (addresses of the Probes that are reached directly; registry.json, mode 0600): /var/lib/helixserver/<instance>.
+# systemd creates it and passes it as $STATE_DIRECTORY, which is used unless HELIX_RELAY_DATA_DIR is set.
+# It is writable even with ProtectSystem=strict
+StateDirectory=helixserver/%i
+StateDirectoryMode=0700
+# Resource limits (protect other services on the same machine)
+MemoryMax=400M
+# At most 1.5 CPU cores (100% = one core). Adjust to the number of cores of your machine
+CPUQuota=150%
+TasksMax=200
+LimitNOFILE=4096
+# Isolation (uses the features of systemd; no container needed)
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+LockPersonality=true
+SystemCallFilter=@system-service
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+UMask=0027
+RestrictSUIDSGID=true
+ProtectKernelLogs=true
+ProtectClock=true
+ProtectHostname=true
+RestrictRealtime=true
+# Network access. The server listens on HELIX_RELAY_HOST=127.0.0.1, behind a reverse proxy that terminates TLS.
+# Caution: IPAddressAllow/IPAddressDeny apply to both incoming and outgoing traffic. "IPAddressDeny=any" would also block
+# incoming connections from outside if HELIX_RELAY_HOST were set to 0.0.0.0 by mistake. With the rules below, systemd does not block
+# incoming connections from public addresses. What limits incoming connections to loopback is HELIX_RELAY_HOST=127.0.0.1 and the
+# firewall of the host (use IPIngressFilterPath= if you need more).
+# The reachability check of a direct registration opens an outgoing TLS connection to the public address of the Probe
+# (extIp:port). Therefore outgoing traffic to the public internet is allowed instead of denying everything. Traffic to internal networks
+# (private, CGNAT, link-local and so on) stays blocked, so that the server cannot be used to scan them. The program checks this too;
+# this is a second barrier.
+# How systemd evaluates the rules: a match in IPAddressAllow allows; otherwise a match in IPAddressDeny denies; no match in either allows.
+# If you block outgoing traffic, the check fails with EPERM, the log shows reach_eperm, and every direct registration is answered with
+# "relay" (relaying keeps working).
+# If a proxy on another host connects directly to this server, add its IP address or CIDR to IPAddressAllow=.
+# Note that X-Forwarded-For is used only for connections from loopback: behind such a proxy, all clients count as one IP address.
+# To test with Probes on private addresses (HELIX_RELAY_TEST_PRIVATE_SOURCE=1), remove their range from IPAddressDeny. Never do this in production.
+IPAddressAllow=localhost
+IPAddressDeny=0.0.0.0/8 10.0.0.0/8 100.64.0.0/10 169.254.0.0/16 172.16.0.0/12 192.168.0.0/16 240.0.0.0/4 link-local multicast fc00::/7
+ProtectProc=invisible
+# MemoryDenyWriteExecute is not used, because it is incompatible with the JIT compiler of V8
+
+[Install]
+WantedBy=multi-user.target

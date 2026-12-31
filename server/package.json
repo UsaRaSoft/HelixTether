@@ -1,0 +1,24 @@
+{
+  "name": "helixserver",
+  "version": "0.4.3",
+  "private": true,
+  "description": "HelixServer - relay that forwards only ciphertext between Probe and Commander.",
+  "license": "Apache-2.0",
+  "repository": { "type": "git", "url": "git+https://github.com/UsaRaSoft/HelixTether.git", "directory": "server" },
+  "homepage": "https://github.com/UsaRaSoft/HelixTether/tree/main/server",
+  "engines": { "node": ">=20" },
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "test": "npm run build && node dist/test/logger.test.js && node dist/test/config.test.js && node dist/test/sign.test.js && node dist/test/relay.test.js && node dist/test/direct.test.js && node dist/test/flow.test.js && node dist/test/tools.test.js"
+  },
+  "dependencies": {
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/ws": "^8.5.12",
+    "typescript": "^7.0.2"
+  }
+}

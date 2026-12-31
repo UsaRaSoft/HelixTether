@@ -1,0 +1,91 @@
+{
+  "description": "Golden vectors for HelixServer signatures (server/src/sign.ts). Texts are UTF-8, lines joined by LF, no trailing newline. textSha256 = SHA-256 of the text. sig = ECDSA P-256 / SHA-256, r||s (ieee-p1363), Base64, made with the fixture key of cert (server/test/fixtures). ECDSA signatures are randomized: verify them, do not compare bytes.",
+  "serverName": "helix.example.org:8443",
+  "relay": {
+    "nonce": "q83vEjRWeJASNFZ4kBI0VniQEjRWeJASNFZ4kBI0Vng=",
+    "text": "helix-relay-v2\nhelix.example.org:8443\nq83vEjRWeJASNFZ4kBI0VniQEjRWeJASNFZ4kBI0Vng=",
+    "textSha256": "31c1b8868f5ae78acd7a3dc55f5e0865473fc91800508fcd258fb99e9ec4ead4",
+    "cert": "MIIBkDCCATegAwIBAgIUKffbyxwYaZKvyuhFrG0odTS0x8gwCgYIKoZIzj0EAwIwHTEbMBkGA1UEAwwSaGVsaXgtdGVzdC1wcm9iZS0xMCAXDTI2MTEyOTA1MzAwMFoYDzIxMjYxMTA1MDUzMDAwWjAdMRswGQYDVQQDDBJoZWxpeC10ZXN0LXByb2JlLTEwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQEKeve0/jft8/zwgTHwCgxXOYmKv84l39ReCLGSjWjAU7KpCiJAOwAB6V6fyEJlZdBDAR/Go+Gss3+LftvXqEgo1MwUTAdBgNVHQ4EFgQUYBHY0Rxoik/llSW0RmcRz6NVZHEwHwYDVR0jBBgwFoAUYBHY0Rxoik/llSW0RmcRz6NVZHEwDwYDVR0TAQH/BAUwAwEB/zAKBggqhkjOPQQDAgNHADBEAiAguIWFvPDllGjzobZiZ/KOSMHysJ1LpE2mcuGHganzQgIgLYfLdZQGFIJSaWTP6MS5vBjTRG4NDdnq4Y63OdRyL7Y=",
+    "sig": "dE4Q7TS/d/WSsR+uppGZfLljP+iBDUDgyz4nlrGOxI0FJdlAbG1rHhJyio/QP1vtPcM9kUx3hJmv1fwAmFDdWg=="
+  },
+  "pairKey": {
+    "pairKey": "00112233445566778899aabbccddeeff",
+    "keyHash": "a8faed6abbf35c12a4b26e40f6feb19d736d90045c83b9f9a31f638d323e6811"
+  },
+  "register": [
+    {
+      "name": "with pairing, unsorted commanders",
+      "seq": 1766200000000,
+      "body": {
+        "probeId": "cf3eb33675df22e41cea35f6572fe0f563bcad8dac18db7e16901bc213663ae7",
+        "port": 47821,
+        "extIp": "203.0.113.7",
+        "commanders": [
+          "b533b59829091fdddf5272221b91caa35ed44800346c156b3bcf9793abde5a5e",
+          "3e267ba91e12bbb7ad0be70990372197efa932b4178eb5eccbc8b35b0c29e272"
+        ],
+        "pairingKeyHash": "a8faed6abbf35c12a4b26e40f6feb19d736d90045c83b9f9a31f638d323e6811",
+        "pairingExpiresIn": 300
+      },
+      "bodyCanonical": "helix-register-body-v1\nprobeId=cf3eb33675df22e41cea35f6572fe0f563bcad8dac18db7e16901bc213663ae7\nport=47821\nextIp=203.0.113.7\ncommanders=3e267ba91e12bbb7ad0be70990372197efa932b4178eb5eccbc8b35b0c29e272,b533b59829091fdddf5272221b91caa35ed44800346c156b3bcf9793abde5a5e\npairingKeyHash=a8faed6abbf35c12a4b26e40f6feb19d736d90045c83b9f9a31f638d323e6811\npairingExpiresIn=300",
+      "bodyHash": "bd280cde29d81b96e962a1651b6bd745e4eeb34a9247698c18d0b69057735ba2",
+      "text": "helix-register-v1\nhelix.example.org:8443\n1766200000000\nbd280cde29d81b96e962a1651b6bd745e4eeb34a9247698c18d0b69057735ba2",
+      "textSha256": "76bf57df5f1c75da20c8edcad1754015fdb55895bff2f403b7863e932e3051c2",
+      "cert": "MIIBkDCCATegAwIBAgIUKffbyxwYaZKvyuhFrG0odTS0x8gwCgYIKoZIzj0EAwIwHTEbMBkGA1UEAwwSaGVsaXgtdGVzdC1wcm9iZS0xMCAXDTI2MTEyOTA1MzAwMFoYDzIxMjYxMTA1MDUzMDAwWjAdMRswGQYDVQQDDBJoZWxpeC10ZXN0LXByb2JlLTEwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQEKeve0/jft8/zwgTHwCgxXOYmKv84l39ReCLGSjWjAU7KpCiJAOwAB6V6fyEJlZdBDAR/Go+Gss3+LftvXqEgo1MwUTAdBgNVHQ4EFgQUYBHY0Rxoik/llSW0RmcRz6NVZHEwHwYDVR0jBBgwFoAUYBHY0Rxoik/llSW0RmcRz6NVZHEwDwYDVR0TAQH/BAUwAwEB/zAKBggqhkjOPQQDAgNHADBEAiAguIWFvPDllGjzobZiZ/KOSMHysJ1LpE2mcuGHganzQgIgLYfLdZQGFIJSaWTP6MS5vBjTRG4NDdnq4Y63OdRyL7Y=",
+      "sig": "gzkbwS3K0n4ZSoaLWJA/ROcgXvu7I/LKKKha+IK4dj9NlIT/54R91zc0q5QOynEzUVapgGKar8Pv3AmG9gb7qA=="
+    },
+    {
+      "name": "no pairing, no commanders",
+      "seq": 1766200000001,
+      "body": {
+        "probeId": "cf3eb33675df22e41cea35f6572fe0f563bcad8dac18db7e16901bc213663ae7",
+        "port": 50000,
+        "extIp": "198.51.100.20",
+        "commanders": []
+      },
+      "bodyCanonical": "helix-register-body-v1\nprobeId=cf3eb33675df22e41cea35f6572fe0f563bcad8dac18db7e16901bc213663ae7\nport=50000\nextIp=198.51.100.20\ncommanders=\npairingKeyHash=\npairingExpiresIn=",
+      "bodyHash": "bb068912c302454bd481dab57f3217e5055418884ff008931d9d179897bceadd",
+      "text": "helix-register-v1\nhelix.example.org:8443\n1766200000001\nbb068912c302454bd481dab57f3217e5055418884ff008931d9d179897bceadd",
+      "textSha256": "b0cf7c17c371db0d7e0bdc8b3f5e93495bc3daed0a8a3bb45f4729d4b7bc6f54",
+      "cert": "MIIBkDCCATegAwIBAgIUKffbyxwYaZKvyuhFrG0odTS0x8gwCgYIKoZIzj0EAwIwHTEbMBkGA1UEAwwSaGVsaXgtdGVzdC1wcm9iZS0xMCAXDTI2MTEyOTA1MzAwMFoYDzIxMjYxMTA1MDUzMDAwWjAdMRswGQYDVQQDDBJoZWxpeC10ZXN0LXByb2JlLTEwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQEKeve0/jft8/zwgTHwCgxXOYmKv84l39ReCLGSjWjAU7KpCiJAOwAB6V6fyEJlZdBDAR/Go+Gss3+LftvXqEgo1MwUTAdBgNVHQ4EFgQUYBHY0Rxoik/llSW0RmcRz6NVZHEwHwYDVR0jBBgwFoAUYBHY0Rxoik/llSW0RmcRz6NVZHEwDwYDVR0TAQH/BAUwAwEB/zAKBggqhkjOPQQDAgNHADBEAiAguIWFvPDllGjzobZiZ/KOSMHysJ1LpE2mcuGHganzQgIgLYfLdZQGFIJSaWTP6MS5vBjTRG4NDdnq4Y63OdRyL7Y=",
+      "sig": "3nSZN2p5T/+TuxKv9Gi9o0RBGYp3eqhLiS50MiKzzj61NY3cLiF4oFf+1Qdx6TK94uydaFGf8E0z+VfeOMT3oQ=="
+    }
+  ],
+  "lookup": {
+    "probeId": "cf3eb33675df22e41cea35f6572fe0f563bcad8dac18db7e16901bc213663ae7",
+    "ts": 1766200000,
+    "text": "helix-lookup-v1\nhelix.example.org:8443\ncf3eb33675df22e41cea35f6572fe0f563bcad8dac18db7e16901bc213663ae7\n1766200000",
+    "textSha256": "8903d4798a037c111b6801c345d4cd4460fa8ec1c952c1163e7e451c1cf0d8b4",
+    "cert": "MIIBljCCAT2gAwIBAgIUWw8W4kGuaB5sW2kTVOeGBrHYWPYwCgYIKoZIzj0EAwIwIDEeMBwGA1UEAwwVaGVsaXgtdGVzdC1jb21tYW5kZXIxMCAXDTI2MTIxOTIzMTAxMVoYDzIxMjYxMTI1MjMxMDExWjAgMR4wHAYDVQQDDBVoZWxpeC10ZXN0LWNvbW1hbmRlcjEwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQlzxWsLnf/EOsdt/+1vrp1JuvVWjKoQzUKvZPlReIQr8B6OGaCEvVuW4oYpAElETjIj1cqB0Vpw/JmOzfWzIcno1MwUTAdBgNVHQ4EFgQU8/jo5iFJ+dRU0gt9M79gUp//Fr0wHwYDVR0jBBgwFoAU8/jo5iFJ+dRU0gt9M79gUp//Fr0wDwYDVR0TAQH/BAUwAwEB/zAKBggqhkjOPQQDAgNHADBEAiAbyYZL8mU3pf1vjukKhbshv3vRaPaafD8TfhVSpg0IEAIgRAZZp0qRCM9Bu4xJEPxRtIH4358oACvP8HoKp45Bqms=",
+    "sig": "+dK87GKk0ZwnxmAcDAn0OLIQW5Vj50Lhb6XhLl8/90Rev/DjUAzhnitxNPuDmStDXNIFPwPKMwdC8fXRzaGTHw=="
+  },
+  "connect": [
+    {
+      "nonce": "q83vEjRWeJASNFZ4kBI0VniQEjRWeJASNFZ4kBI0Vng=",
+      "probeId": "cf3eb33675df22e41cea35f6572fe0f563bcad8dac18db7e16901bc213663ae7",
+      "kind": "control",
+      "text": "helix-connect-v1\nhelix.example.org:8443\nq83vEjRWeJASNFZ4kBI0VniQEjRWeJASNFZ4kBI0Vng=\ncf3eb33675df22e41cea35f6572fe0f563bcad8dac18db7e16901bc213663ae7\ncontrol",
+      "textSha256": "23ae2cd526091b73e715551ed146cc008971ae7a7efb45f83a665ef9797f323e",
+      "cert": "MIIBljCCAT2gAwIBAgIUWw8W4kGuaB5sW2kTVOeGBrHYWPYwCgYIKoZIzj0EAwIwIDEeMBwGA1UEAwwVaGVsaXgtdGVzdC1jb21tYW5kZXIxMCAXDTI2MTIxOTIzMTAxMVoYDzIxMjYxMTI1MjMxMDExWjAgMR4wHAYDVQQDDBVoZWxpeC10ZXN0LWNvbW1hbmRlcjEwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQlzxWsLnf/EOsdt/+1vrp1JuvVWjKoQzUKvZPlReIQr8B6OGaCEvVuW4oYpAElETjIj1cqB0Vpw/JmOzfWzIcno1MwUTAdBgNVHQ4EFgQU8/jo5iFJ+dRU0gt9M79gUp//Fr0wHwYDVR0jBBgwFoAU8/jo5iFJ+dRU0gt9M79gUp//Fr0wDwYDVR0TAQH/BAUwAwEB/zAKBggqhkjOPQQDAgNHADBEAiAbyYZL8mU3pf1vjukKhbshv3vRaPaafD8TfhVSpg0IEAIgRAZZp0qRCM9Bu4xJEPxRtIH4358oACvP8HoKp45Bqms=",
+      "sig": "0hyCf20TqdBLCT599GyZwfin14kcm5WhIl9xzZXTgjILITTXDlyUyjcAGlHficPeAwWIsBHxXBEnTVt2J78qhQ=="
+    },
+    {
+      "nonce": "q83vEjRWeJASNFZ4kBI0VniQEjRWeJASNFZ4kBI0Vng=",
+      "probeId": "cf3eb33675df22e41cea35f6572fe0f563bcad8dac18db7e16901bc213663ae7",
+      "kind": "media",
+      "text": "helix-connect-v1\nhelix.example.org:8443\nq83vEjRWeJASNFZ4kBI0VniQEjRWeJASNFZ4kBI0Vng=\ncf3eb33675df22e41cea35f6572fe0f563bcad8dac18db7e16901bc213663ae7\nmedia",
+      "textSha256": "b118848bfab73b099e6df457bb97235a8280038bf318fe43fa9b464dc1705fb1",
+      "cert": "MIIBljCCAT2gAwIBAgIUWw8W4kGuaB5sW2kTVOeGBrHYWPYwCgYIKoZIzj0EAwIwIDEeMBwGA1UEAwwVaGVsaXgtdGVzdC1jb21tYW5kZXIxMCAXDTI2MTIxOTIzMTAxMVoYDzIxMjYxMTI1MjMxMDExWjAgMR4wHAYDVQQDDBVoZWxpeC10ZXN0LWNvbW1hbmRlcjEwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQlzxWsLnf/EOsdt/+1vrp1JuvVWjKoQzUKvZPlReIQr8B6OGaCEvVuW4oYpAElETjIj1cqB0Vpw/JmOzfWzIcno1MwUTAdBgNVHQ4EFgQU8/jo5iFJ+dRU0gt9M79gUp//Fr0wHwYDVR0jBBgwFoAU8/jo5iFJ+dRU0gt9M79gUp//Fr0wDwYDVR0TAQH/BAUwAwEB/zAKBggqhkjOPQQDAgNHADBEAiAbyYZL8mU3pf1vjukKhbshv3vRaPaafD8TfhVSpg0IEAIgRAZZp0qRCM9Bu4xJEPxRtIH4358oACvP8HoKp45Bqms=",
+      "sig": "QExoRwkMsRv3eXZitLaRGGiUg2gFi0mVRiVWXFnWV+KhhnwGyK7l7TO2FzhZ19P0YZfWq/HOjZAIdPllnd7ZeQ=="
+    },
+    {
+      "nonce": "q83vEjRWeJASNFZ4kBI0VniQEjRWeJASNFZ4kBI0Vng=",
+      "probeId": "cf3eb33675df22e41cea35f6572fe0f563bcad8dac18db7e16901bc213663ae7",
+      "kind": "bulk",
+      "text": "helix-connect-v1\nhelix.example.org:8443\nq83vEjRWeJASNFZ4kBI0VniQEjRWeJASNFZ4kBI0Vng=\ncf3eb33675df22e41cea35f6572fe0f563bcad8dac18db7e16901bc213663ae7\nbulk",
+      "textSha256": "aba69ea489a650f2789945aabef6774fa53534747994f0228c6ed522525302a1",
+      "cert": "MIIBljCCAT2gAwIBAgIUWw8W4kGuaB5sW2kTVOeGBrHYWPYwCgYIKoZIzj0EAwIwIDEeMBwGA1UEAwwVaGVsaXgtdGVzdC1jb21tYW5kZXIxMCAXDTI2MTIxOTIzMTAxMVoYDzIxMjYxMTI1MjMxMDExWjAgMR4wHAYDVQQDDBVoZWxpeC10ZXN0LWNvbW1hbmRlcjEwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQlzxWsLnf/EOsdt/+1vrp1JuvVWjKoQzUKvZPlReIQr8B6OGaCEvVuW4oYpAElETjIj1cqB0Vpw/JmOzfWzIcno1MwUTAdBgNVHQ4EFgQU8/jo5iFJ+dRU0gt9M79gUp//Fr0wHwYDVR0jBBgwFoAU8/jo5iFJ+dRU0gt9M79gUp//Fr0wDwYDVR0TAQH/BAUwAwEB/zAKBggqhkjOPQQDAgNHADBEAiAbyYZL8mU3pf1vjukKhbshv3vRaPaafD8TfhVSpg0IEAIgRAZZp0qRCM9Bu4xJEPxRtIH4358oACvP8HoKp45Bqms=",
+      "sig": "Zk5vhPktqryp+Iyl3Br7ebAhAuuqd9BzPYAL2QO8xJhPp8PK9WluOglFmQ/l8vv3X87mD3weJMWySuBXsUdw3Q=="
+    }
+  ]
+}
